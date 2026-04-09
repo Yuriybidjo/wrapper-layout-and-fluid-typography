@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="site">
+    <header class="header wrapper">
+      <nav>
+        <p class="fsz-h1">
+          It is a header
+        </p>
+      </nav>
+    </header>
+
+    <main class="main wrapper">
+      <section class="section-fb bg1">
+        <h1 class="fsz-h1">The best wrapper layout example in my experience</h1>
+
+        <h2 class="fsz-h2">Ця Секція має клас .section-fb і має фон на всю ширину</h2>
+
+        <h3 class="fsz-h3">Принцип роботи даного макету:</h3>
+        
+        <ol class="fsz-p">
+          <li>1. Головний контейнер це: .wrapper, його можна задати як самим секціям так і для головного контейнера яким
+            є main як в даному випадку, що спрощує структуру</li>
+
+          <li>2. Внутрішній контейнер це: .section-fb повторює колонки свого батьківського елемента, тобто має таку ж
+            ширину, як і його батьківський елемент, і одночасно зберігає відступи. Це дає можливість контенту бути
+            центрованим і мати обмежену ширину. Окрім того він має grid-column: full; що дає змогу зробити фонову
+            заставку на всю ширину якщо потрібно,
+            також він має свій .item-fb який має grid-column: full; що дає змогу зробити його також на всю ширину.
+          </li>
+
+          <li>3. Щоб не розтягувалались секції висотою, їм можна задати align-self: start; або align-items: start; для
+            батьківського елемента.
+          </li>
+        </ol>
+
+
+        <p class="item-fb">Цей блок має клас .item-fb ізаймає всю ширину</p>
+
+        <p class="shift-to-left">Цей блок має grid-column: full-start / content-end</p>
+
+        <p class="shift-to-right">Цей блок має grid-column: content-start / full-end</p>
+      </section>
+
+      <section class="section-fb">
+        <h1 class="fsz-h1">Fluid Typography with clamp()</h1>
+        <p class="fsz-p">This is a paragraph with fluid typography.</p>
+        <pre>
+          Приклад для заголовка h1:
+
+          Маємо мінімальний розмір 32px, максимальний розмір 48px,
+          і бажаємо, щоб розмір змінювався пропорційно ширині вікна від 425px до 1260px. 
+
+          Формула буде виглядати так:
+
+          <code>
+            .fsz-h1{
+              font-size: clamp(32px, 32px + (48 - 32) * (100vw - 425px) / (1260 - 425), 48px);
+            }
+          </code>
+
+          Тут змінюємо 32px на мінімальний розмір, 48px на максимальний розмір,
+          425px на мінімальну ширину вікна, і 1260px на максимальну ширину вікна.
+
+          Для іншого макету можна змінити мінімальний і максимальний розмір шрифту,
+           а також мінімальну і максимальну ширину вікна відповідно до ваших потреб.
+        </pre>
+      </section>
+
+    </main>
+    <footer class="footer wrapper">
+      <p>This is a footer</p>
+    </footer>
+  </div>
+</body>
+
+</html>

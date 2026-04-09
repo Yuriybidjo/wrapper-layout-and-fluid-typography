@@ -1,0 +1,252 @@
+/* ===== RESET ================ */
+/* Box sizing rules */
+* {
+  box-sizing: border-box;
+}
+
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+/* Remove margin and padding from elements */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+li,
+dd,
+figure,
+figcaption,
+dl,
+dd,
+dt {
+  margin: 0px;
+  padding: 0px;
+}
+
+body {
+  /* Hide persistent scrollbar in IE (10/11) and Edge */
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+
+  /* Anchor links will transition rather than skip */
+  scroll-behavior: smooth;
+
+  /* Reset font size to 1rem, in case it has a pixel value */
+  font-size: 1rem;
+
+  min-height: 100vh;
+}
+
+/* Remove list styles on ul, ol elements with a class attribute */
+ul[class],
+ol[class] {
+  list-style: none;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+  cursor: pointer;
+}
+
+/* Turn off the recent search in WebKit. */
+::-webkit-search-decoration {
+  display: none;
+}
+
+/* Normalise form field line-height in WebKit */
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder,
+select::-webkit-input-placeholder {
+  line-height: normal;
+}
+
+/* Make a search box appear like a text box */
+input[type='search'] {
+  -webkit-appearance: textfield;
+}
+
+/* Make images responsive */
+img {
+  max-width: 100%;
+}
+
+/* Remove _all_ animations and transitions for people that prefer not to see them */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    -webkit-animation: none !important;
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========== CUSTOM STYLES ========= */
+:root {
+  --body-bg: hsla(320, 9%, 7%, 0.98);
+  --text-color: hsla(200, 29%, 92%, 0.98);
+}
+
+body {
+  background-color: var(--body-bg);
+  color: var(--text-color);
+}
+
+/* ========= LAYOUT +++++++++++++++++ */
+.site {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* the best wrapper start */
+.wrapper {
+  display: grid;
+  grid-template-columns:
+    [full-start] 1fr [content-start] min(1260px, 100% - 40px) [content-end] 1fr [full-end];
+}
+
+.wrapper>*,
+.section-fb>* {
+  grid-column: content;
+  align-self: start;
+}
+
+.section-fb {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: inherit;
+}
+
+.section-fb>.item-fb {
+  grid-column: full;
+}
+
+.shift-to-left {
+  grid-column: full-start / content-end;
+}
+
+.shift-to-right {
+  grid-column: content-start / full-end;
+}
+
+/* the best wrapper end */
+
+.grid-main {
+  --container-width: 1200px;
+  --space-padding-inline: 15px;
+  --space-gap: 0px;
+  --col-count: 1;
+  display: grid;
+  column-gap: var(--space-gap);
+  grid-template-columns: 1fr repeat(var(--col-count), calc((min(100% - var(--space-padding-inline) * 2, var(--container-width)) - (var(--col-count) - 1) * var(--space-gap)) / var(--col-count))) 1fr;
+
+  &>* {
+    grid-column: 2/-2;
+  }
+
+  .full-bleed {
+    grid-column: 1/-1;
+  }
+}
+
+.auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.auto-fill {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+/* fluid typography */
+.fsz-h1 {
+  font-size: clamp(32px, 32px + (48 - 32) * (100vw - 425px) / (1260 - 425), 48px);
+}
+
+.fsz-h2 {
+  font-size: clamp(18px, 18px + (32 - 18) * (100vw - 425px) / (1260 - 425), 32px);
+}
+
+.fsz-h3 {
+  font-size: clamp(18px, 18px + (24 - 18) * (100vw - 425px) / (1260 - 425), 24px);
+}
+
+.fsz-p {
+  font-size: clamp(14px, 14px + (18 - 14) * (100vw - 425px) / (1260 - 425), 18px);
+}
+
+/*--------- example ------------------------*/
+.header {
+  padding-block: 1vw;
+  border: 1px solid #fff;
+}
+
+section {
+  margin-block: 1rem;
+  padding-block: 1rem;
+}
+
+h1,
+h2,
+h3 {
+  margin-bottom: 1rem;
+  background-color: grey;
+  color: #171414;
+}
+
+/* Base styles (Mobile First) for pre */
+pre {
+  max-width: 100%;
+  padding: 1rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border: 1px solid #fff;
+}
+
+@media (min-width: 768px) {
+  pre {
+    white-space: pre;
+    overflow-x: auto;
+  }
+}
+
+ol {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #000;
+  border: 1px solid #000;
+}
+
+ol li:nth-child(2n) {
+  background-color: #fff;
+}
+
+p {
+  background-color: #5c3b3bff;
+  margin-bottom: 1rem;
+}
+
+.bg1 {
+  background-color: lightblue;
+}
+
+.bg2 {
+  background-color: lightcoral;
+}
+
+/*--------------/ example------------- */
